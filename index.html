@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Aphorizo Events - Christian Gatherings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8b0082;
+            --primary-dark: #6a0062;
+            --primary-light: #f3e6f2;
+            --black: #121212;
+            --white: #ffffff;
+            --gray: #f8f9fa;
+            --dark-gray: #333333;
+            --scripture-gold: #b38728;
+            --bible-red: #8e2a2a;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            color: var(--black);
+            background-color: var(--white);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--white) 0%, var(--primary-light) 100%);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-main {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--primary);
+            line-height: 1;
+        }
+        
+        .logo-sub {
+            font-size: 12px;
+            color: var(--dark-gray);
+            letter-spacing: 1.5px;
+            font-weight: 300;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 80px;
+            text-align: center;
+            background: linear-gradient(rgba(255,255,255,0.9), rgba(243,230,242,0.7)), url('https://images.unsplash.com/photo-1513326738677-b964603b136d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero-title span {
+            color: var(--primary);
+            font-style: italic;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--dark-gray);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 14px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(139, 0, 130, 0.2);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+            color: var(--primary);
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--scripture-gold);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-intro {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--dark-gray);
+            font-size: 18px;
+            line-height: 1.7;
+        }
+        
+        /* Event Cards */
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .event-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+        
+        .event-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .event-image:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.05), rgba(0,0,0,0.2));
+        }
+        
+        .event-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .event-details {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .event-date {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .event-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--black);
+            line-height: 1.3;
+        }
+        
+        .event-description {
+            color: var(--dark-gray);
+            margin-bottom: 20px;
+            font-size: 15px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        
+        .event-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--dark-gray);
+            font-size: 14px;
+            margin-bottom: 20px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            padding-top: 15px;
+        }
+        
+        .event-price {
+            font-weight: bold;
+            color: var(--scripture-gold);
+        }
+        
+        /* Video Section */
+        .video-section {
+            background-color: var(--gray);
+            padding: 80px 0;
+            margin: 80px 0;
+            border-radius: 12px;
+            position: relative;
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .video-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+        
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .video-thumbnail {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+        
+        .video-thumbnail iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .video-info {
+            padding: 20px;
+        }
+        
+        .video-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--black);
+            line-height: 1.4;
+        }
+        
+        .video-date {
+            color: var(--dark-gray);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Testimonial Section */
+        .testimonial-section {
+            background-color: var(--primary-light);
+            padding: 80px 0;
+            margin: 80px 0;
+            position: relative;
+        }
+        
+        .testimonial-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .testimonial {
+            font-style: italic;
+            font-size: 20px;
+            color: var(--dark-gray);
+            line-height: 1.7;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .testimonial:before, .testimonial:after {
+            content: '"';
+            font-size: 50px;
+            color: rgba(139, 0, 130, 0.2);
+            position: absolute;
+        }
+        
+        .testimonial:before {
+            top: -20px;
+            left: -30px;
+        }
+        
+        .testimonial:after {
+            bottom: -40px;
+            right: -30px;
+        }
+        
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        /* Newsletter Section */
+        .newsletter-section {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+            border-radius: 12px;
+            margin: 60px 0;
+        }
+        
+        .newsletter-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+        
+        .newsletter-description {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            gap: 10px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 15px;
+            border-radius: 30px;
+            border: none;
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 16px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 80px 0 30px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo span {
+            color: var(--primary);
+        }
+        
+        .footer-mission {
+            font-style: italic;
+            margin-bottom: 30px;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .social-links a {
+            color: var(--white);
+            font-size: 24px;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+        }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background-color: var(--white);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 40px;
+            position: relative;
+            animation: modalFadeIn 0.4s ease-out;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--dark-gray);
+            background: none;
+            border: none;
+            padding: 5px;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            font-family: 'Source Sans Pro', sans-serif;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(139, 0, 130, 0.1);
+        }
+        
+        .payment-methods {
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .payment-methods img {
+            height: 30px;
+            margin: 0 8px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s;
+        }
+        
+        .payment-methods img:hover {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+        
+        .success-message {
+            display: none;
+            background-color: rgba(142, 42, 42, 0.1);
+            color: var(--bible-red);
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 25px;
+            text-align: center;
+            border-left: 4px solid var(--bible-red);
+            line-height: 1.7;
+        }
+        
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            margin: 25px 0;
+        }
+        
+        .loading-spinner p {
+            color: var(--primary);
+            font-style: italic;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            nav ul {
+                gap: 20px;
+            }
+            
+            .hero-title {
+                font-size: 36px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-main {
+                font-size: 20px;
+            }
+            
+            .logo-img {
+                height: 40px;
+            }
+            
+            nav ul {
+                gap: 10px;
+            }
+            
+            nav a {
+                font-size: 14px;
+            }
+            
+            .hero-title {
+                font-size: 28px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo-container">
+                <img src="https://i.postimg.cc/fRNRRKY1/channels4-profile-removebg-preview.png" alt="The Aphorizo Logo" class="logo-img">
+                <div class="logo-text">
+                    <div class="logo-main">The Aphorizo</div>
+                    <div class="logo-sub">EVENTS</div>
+                </div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#videos">Videos</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Experience God's Presence at <span>The Aphorizo Events</span></h1>
+                <p class="hero-subtitle">"To proclaim the saving knowledge of the truth and God's grace."</p>
+                <div class="hero-buttons">
+                    <a href="#events" class="btn">View Events</a>
+                    <a href="#videos" class="btn btn-outline">Watch Videos</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="section" id="events">
+        <div class="container">
+            <h2 class="section-title">Upcoming Events</h2>
+            <p class="section-intro">Join us for transformative worship experiences and spiritual gatherings designed to bring you closer to God.</p>
+           
+            <div class="event-grid">
+                <div class="event-card" onclick="openModal('throne-room-experience')">
+                    <div class="event-tag">Featured Event</div>
+                    <div class="event-image" style="background-image: url('https://i.postimg.cc/5ysRGhBp/Whats-App-Image-2025-08-12-at-08-22-13.jpg')"></div>
+                    <div class="event-details">
+                        <div class="event-date"><i class="far fa-calendar-alt"></i> Aug 23rd, 2025 • 10:00 AM</div>
+                        <h3 class="event-title">Throne Room Experience</h3>
+                        <p class="event-description">A transformative worship experience bringing you into the presence of God. Join us for a day of powerful worship, prophetic ministry, and encounters with the Holy Spirit.</p>
+                        <div class="event-meta">
+                            <span><i class="fas fa-users"></i> Hybrid Event</span>
+                            <span class="event-price"><i class="fas fa-tag"></i> Free Registration</span>
+                        </div>
+                        <button class="btn">Register Now</button>
+                    </div>
+                </div>
+                
+                <div class="event-card" onclick="openModal('prayer-retreat')">
+                    <div class="event-image" style="background-image: url('https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); background-position: center 30%;"></div>
+                    <div class="event-details">
+                        <div class="event-date"><i class="far fa-calendar-alt"></i> Sep 15-17, 2025</div>
+                        <h3 class="event-title">Mountain Prayer Retreat</h3>
+                        <p class="event-description">A weekend of prayer, fasting, and spiritual renewal in the beautiful mountains. Disconnect from distractions and connect deeply with God.</p>
+                        <div class="event-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Lakeview Retreat Center</span>
+                            <span class="event-price"><i class="fas fa-tag"></i> $199/person</span>
+                        </div>
+                        <button class="btn">Learn More</button>
+                    </div>
+                </div>
+                
+                <div class="event-card" onclick="openModal('bible-study')">
+                    <div class="event-image" style="background-image: url('https://images.unsplash.com/photo-1544830296-e786ed9ea8e1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')"></div>
+                    <div class="event-details">
+                        <div class="event-date"><i class="far fa-calendar-alt"></i> Every Tuesday • 7:00 PM</div>
+                        <h3 class="event-title">In-Depth Bible Study</h3>
+                        <p class="event-description">Weekly Bible study exploring the depths of Scripture. This month we're studying the Book of Ephesians and its message of grace.</p>
+                        <div class="event-meta">
+                            <span><i class="fas fa-users"></i> Virtual & In-Person</span>
+                            <span class="event-price"><i class="fas fa-tag"></i> Free</span>
+                        </div>
+                        <button class="btn">Join Study</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonial Section -->
+    <section class="testimonial-section" id="testimonials">
+        <div class="container">
+            <div class="testimonial-container">
+                <h2 class="section-title">What People Are Saying</h2>
+                <div class="testimonial">
+                    The Throne Room Experience changed my life. I encountered God in a way I never had before, and the worship was absolutely heavenly. I can't wait for the next event!
+                </div>
+                <div class="testimonial-author">- Sarah Johnson</div>
+                <button class="btn" style="margin-top: 30px;">Share Your Testimony</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Video Section -->
+    <section class="video-section" id="videos">
+        <div class="container">
+            <h2 class="section-title">Recent Videos</h2>
+            <p class="section-intro">Watch our latest worship sessions and teachings from The Aphorizo channel.</p>
+            
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <iframe src="https://www.youtube.com/embed/1DHdJQCmLVg?si=HeeIsaoYR5JY88tr" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">The Aphorizo!: Set Apart</h3>
+                        <div class="video-date"><i class="far fa-clock"></i> Posted: Aug 13, 2025</div>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <iframe src="https://www.youtube.com/embed/7KIqkf7k7ew" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Worship Night: Throne Room Experience</h3>
+                        <div class="video-date"><i class="far fa-clock"></i> Posted: Jul 29, 2025</div>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <iframe src="https://www.youtube.com/embed/3sE5HM0UymU" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Teaching: The Power of Grace</h3>
+                        <div class="video-date"><i class="far fa-clock"></i> Posted: Jul 15, 2025</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Newsletter Section -->
+    <section class="newsletter-section" id="contact">
+        <div class="container">
+            <h3 class="newsletter-title">Stay Connected</h3>
+            <p class="newsletter-description">Subscribe to our newsletter for event updates, worship resources, and spiritual encouragement.</p>
+            <form class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                <button type="submit" class="btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Modal Popup Form -->
+    <div id="eventModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <h2 id="modal-title">Event Registration</h2>
+            <p id="modal-description" style="color: var(--dark-gray); margin-bottom: 20px;"></p>
+            <form id="registration-form" onsubmit="submitRegistration(event)">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone">
+                </div>
+                <div class="form-group">
+                    <label for="attendance">Attendance Type</label>
+                    <select id="attendance" required>
+                        <option value="">Select option</option>
+                        <option value="virtual">Virtual (Online)</option>
+                        <option value="in-person">In-Person</option>
+                    </select>
+                </div>
+                <div class="form-group" id="tickets-group">
+                    <label for="tickets">Number of Tickets</label>
+                    <input type="number" id="tickets" min="1" value="1" required>
+                </div>
+                <div id="payment-section" style="display: none;">
+                    <div class="payment-methods">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visa/visa-original.svg" alt="Visa">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mastercard/mastercard-original.svg" alt="Mastercard">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/paypal/paypal-original.svg" alt="PayPal">
+                    </div>
+                    <div class="form-group">
+                        <label for="card">Card Number</label>
+                        <input type="text" id="card" placeholder="1234 5678 9012 3456">
+                    </div>
+                    <div style="display: flex; gap: 15px;">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="expiry">Expiry Date</label>
+                            <input type="text" id="expiry" placeholder="MM/YY">
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123">
+                        </div>
+                    </div>
+                </div>
+                <div class="loading-spinner" id="loading-spinner">
+                    <p>Submitting your registration...</p>
+                </div>
+                <button type="submit" class="btn" id="submit-btn">Complete Registration</button>
+            </form>
+            <div id="success-message" class="success-message">
+                <h3>Thank you for your registration!</h3>
+                <p>We've sent confirmation details to your email. For virtual attendees, the Zoom link will be sent 24 hours before the event.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">The Aphorizo<span>.</span></div>
+                <p class="footer-mission">"Proclaiming the saving knowledge of the truth and God's grace to all generations."</p>
+                
+                <div class="social-links">
+                    <a href="https://youtube.com/@The_Aphorizo" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+                
+                <div class="copyright">
+                    &copy; 2025 The Aphorizo. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Modal functionality
+        const modal = document.getElementById('eventModal');
+        const events = {
+            'throne-room-experience': {
+                title: 'Throne Room Experience',
+                description: 'August 23rd, 2025 • 10:00 AM | Hybrid Event',
+                price: 0
+            },
+            'prayer-retreat': {
+                title: 'Mountain Prayer Retreat',
+                description: 'September 15-17, 2025 | Lakeview Retreat Center',
+                price: 199
+            },
+            'bible-study': {
+                title: 'In-Depth Bible Study',
+                description: 'Every Tuesday • 7:00 PM | Virtual & In-Person',
+                price: 0
+            }
+        };
+        
+        function openModal(eventId) {
+            const event = events[eventId];
+            document.getElementById('modal-title').textContent = `Register for: ${event.title}`;
+            document.getElementById('modal-description').textContent = event.description;
+            
+            const paymentSection = document.getElementById('payment-section');
+            const submitBtn = document.getElementById('submit-btn');
+            
+            // Reset form state
+            document.getElementById('registration-form').reset();
+            document.getElementById('success-message').style.display = 'none';
+            document.getElementById('registration-form').style.display = 'block';
+            document.getElementById('loading-spinner').style.display = 'none';
+            submitBtn.style.display = 'inline-block';
+            
+            // Show/hide payment section based on event price
+            if (event.price > 0) {
+                paymentSection.style.display = 'block';
+                submitBtn.textContent = 'Proceed to Payment';
+            } else {
+                paymentSection.style.display = 'none';
+                submitBtn.textContent = 'Complete Registration';
+            }
+            
+            // Show modal
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        function submitRegistration(e) {
+            e.preventDefault();
+            const form = document.getElementById('registration-form');
+            const successMessage = document.getElementById('success-message');
+            const loadingSpinner = document.getElementById('loading-spinner');
+            const submitBtn = document.getElementById('submit-btn');
+            
+            // Show loading spinner and hide submit button
+            submitBtn.style.display = 'none';
+            loadingSpinner.style.display = 'block';
+            
+            // Simulate form submission
+            setTimeout(() => {
+                form.style.display = 'none';
+                successMessage.style.display = 'block';
+                loadingSpinner.style.display = 'none';
+                
+                // Auto-close after 5 seconds
+                setTimeout(closeModal, 5000);
+            }, 2000);
+        }
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+        
+        // Close modal with ESC key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a, .hero-buttons a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId.startsWith('#')) {
+                    const targetElement = document.querySelector(targetId);
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
